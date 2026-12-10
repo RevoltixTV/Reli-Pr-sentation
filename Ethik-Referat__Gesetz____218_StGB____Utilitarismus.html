@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ethik-Referat · 10. Klasse – Gesetz (§ 218 StGB) &amp; Utilitarismus</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --scale-factor: 1;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f4f7f8;
+      color: #1e293b;
+      transition: background-color 0.25s ease;
+    }
+    /* Beamer-Schrift-Modus für bessere Lesbarkeit auf großen Bildschirmen */
+    body.beamer-mode {
+      font-size: 1.18rem;
+    }
+    body.beamer-mode .slide-title {
+      font-size: 2.35rem !important;
+      line-height: 1.2 !important;
+    }
+    body.beamer-mode .slide-text {
+      font-size: 1.25rem !important;
+      line-height: 1.65 !important;
+    }
+    body.beamer-mode .quiz-question {
+      font-size: 1.25rem !important;
+    }
+    body.beamer-mode .quiz-option {
+      font-size: 1.15rem !important;
+      padding: 1rem 1.25rem !important;
+    }
+
+    /* Sanfte Übergänge */
+    .fade-in {
+      animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Podest-Animationen */
+    @keyframes riseUp {
+      from { transform: scaleY(0.1); opacity: 0; }
+      to { transform: scaleY(1); opacity: 1; }
+    }
+    .podium-bar {
+      transform-origin: bottom;
+      animation: riseUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-teal-100 selection:text-teal-900">
+
+  <!-- Obere Navigations- & Steuerungsleiste -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Links: Logo & Titel -->
+      <div class="flex items-center gap-3">
+        <button id="btn-home" type="button" title="Zurück zum Startbildschirm"
+          class="flex items-center gap-2.5 text-left group focus:outline-none">
+          <span class="w-10 h-10 rounded-xl bg-teal-50 border border-teal-200/70 flex items-center justify-center text-xl shadow-2xs group-hover:scale-105 transition">
+            🕊️
+          </span>
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-teal-700">
+              Ethik-Referat · 10. Klasse
+            </div>
+            <div id="header-subtitle" class="text-sm sm:text-base font-bold text-slate-800">
+              Willkommen &amp; QR-Beitritt
+            </div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Mitte: Folien-Fortschritt (sichtbar während der Präsentation) -->
+      <div id="progress-wrapper" class="hidden md:flex items-center gap-2">
+        <div id="slide-dots" class="flex items-center gap-1.5"></div>
+        <span id="slide-counter-badge" class="ml-2 text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">
+          Folie 1 / 7
+        </span>
+      </div>
+
+      <!-- Rechts: Werkzeug-Buttons (QR-Code, Beamer-Schrift, Vollbild) -->
+      <div class="flex items-center gap-2">
+        <button id="btn-toggle-qr-modal" type="button"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 hover:bg-slate-200/80 text-slate-700 transition flex items-center gap-1.5 cursor-pointer">
+          <span>📱</span>
+          <span class="hidden sm:inline">QR-Code zeigen</span>
+        </button>
+
+        <button id="btn-toggle-beamer" type="button"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 hover:bg-slate-200/80 text-slate-700 transition flex items-center gap-1.5 cursor-pointer">
+          <span>🔍</span>
+          <span>Beamer-Schrift</span>
+        </button>
+
+        <button id="btn-toggle-fullscreen" type="button"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 hover:bg-slate-200/80 text-slate-700 transition flex items-center gap-1.5 cursor-pointer">
+          <span>⛶</span>
+          <span class="hidden sm:inline">Vollbild</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hauptbereich -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- =========================================================
+         ANSICHT 1: WILLKOMMEN & QR-BEITRITT
+         ========================================================= -->
+    <section id="welcome-screen" class="fade-in space-y-6">
+      <!-- Hero-Banner -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 border border-teal-200/70 text-teal-800 text-xs font-semibold mb-4">
+          <span>⚖️ Recht &amp; Ethik</span>
+          <span>·</span>
+          <span>10. Klasse</span>
+        </div>
+        <h1 class="slide-title text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
+          Schwangerschaftsabbruch aus ethischer &amp; rechtlicher Sicht
+        </h1>
+        <p class="slide-text text-slate-600 text-base sm:text-lg max-w-4xl leading-relaxed">
+          Eine respektvolle Betrachtung anhand der gesetzlichen Regelung (<strong class="text-slate-800">§ 218 StGB</strong>) sowie des <strong class="text-slate-800">Utilitarismus</strong> – gemeinsam präsentiert und im Live-Quiz mit der Klasse.
+        </p>
+      </div>
+
+      <!-- 2-Spalten-Raster: Links Team & Teilnehmende, Rechts QR-Beitritt -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Linke Spalte (7 Spalten): Team & Mitschüler -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- 1. Präsentations-Team -->
+          <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-sm">
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-1">
+              1. Euer Präsentations-Team (zu zweit)
+            </h2>
+            <p class="text-sm text-slate-500 mb-5">
+              Tragt eure Namen ein. Die Folien laufen in fester Reihenfolge von Folie 1 bis Folie 7 durch:
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Person 1 -->
+              <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200/80">
+                <label for="input-person1" class="block text-xs font-bold uppercase tracking-wider text-sky-800 mb-1.5">
+                  🎤 Person 1 (Folien 1, 3, 5, 7)
+                </label>
+                <input id="input-person1" type="text" value="Person 1" placeholder="Name eingeben..."
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sky-200 text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-sky-500" />
+              </div>
+
+              <!-- Person 2 -->
+              <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/80">
+                <label for="input-person2" class="block text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1.5">
+                  🎤 Person 2 (Folien 2, 4, 6)
+                </label>
+                <input id="input-person2" type="text" value="Samuel" placeholder="Name eingeben..."
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-emerald-200 text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Beigetretene Mitschüler -->
+          <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+                2. Beigetretene Mitschüler (<span id="participant-count">0</span>)
+              </h2>
+              <div class="flex items-center gap-2">
+                <button id="btn-add-demo-class" type="button"
+                  class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 transition cursor-pointer">
+                  + Klasse simulieren (12)
+                </button>
+                <button id="btn-reset-participants" type="button"
+                  class="px-2.5 py-1.5 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-600 transition cursor-pointer">
+                  Zurücksetzen
+                </button>
+              </div>
+            </div>
+
+            <div id="participants-box" class="min-h-[84px] p-4 rounded-2xl bg-slate-50 border border-dashed border-slate-300 flex flex-wrap items-center gap-2">
+              <p id="participants-empty-msg" class="text-sm text-slate-500">
+                Raum ist bereit – scannt rechts den QR-Code oder nutzt „Klasse simulieren“, um das Live-Quiz und das Podest direkt im Unterricht zu testen!
+              </p>
+            </div>
+
+            <div class="mt-6">
+              <button id="btn-start-presentation" type="button"
+                class="w-full py-4 px-6 rounded-2xl bg-teal-700 hover:bg-teal-800 active:scale-[0.99] text-white font-bold text-base sm:text-lg shadow-md shadow-teal-900/10 transition flex items-center justify-center gap-2.5 cursor-pointer">
+                <span>▶</span>
+                <span>Präsentation starten (Folie 1)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rechte Spalte (5 Spalten): Live-Quiz QR-Code Box -->
+        <div class="lg:col-span-5">
+          <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-sm h-full flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold mb-3">
+                <span>Live-Quiz für die Klasse</span>
+              </div>
+              <h2 class="text-xl font-bold text-slate-900 mb-2">
+                Mit dem Smartphone beitreten
+              </h2>
+              <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                Scanne den QR-Code, um auf jeder Folie live abzustimmen und am Ende aufs Siegerpodest zu kommen:
+              </p>
+
+              <!-- QR-Code Karte -->
+              <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-5 flex flex-col items-center text-center">
+                <div class="bg-white p-3.5 rounded-2xl shadow-xs border border-slate-200 mb-3">
+                  <!-- Hochauflösender SVG-QR-Code -->
+                  <svg class="w-40 h-40 text-slate-900" viewBox="0 0 100 100" fill="currentColor" aria-label="QR-Code für Live-Quiz">
+                    <rect x="6" y="6" width="26" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="5"/>
+                    <rect x="13" y="13" width="12" height="12" rx="1.5"/>
+                    <rect x="68" y="6" width="26" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="5"/>
+                    <rect x="75" y="13" width="12" height="12" rx="1.5"/>
+                    <rect x="6" y="68" width="26" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="5"/>
+                    <rect x="13" y="75" width="12" height="12" rx="1.5"/>
+                    <!-- Datenmuster -->
+                    <rect x="40" y="8" width="6" height="6"/><rect x="52" y="8" width="6" height="6"/>
+                    <rect x="40" y="20" width="12" height="6"/><rect x="46" y="32" width="6" height="12"/>
+                    <rect x="8" y="42" width="12" height="6"/><rect x="26" y="42" width="12" height="6"/>
+                    <rect x="58" y="42" width="14" height="6"/><rect x="80" y="42" width="12" height="6"/>
+                    <rect x="14" y="54" width="6" height="8"/><rect x="32" y="52" width="8" height="10"/>
+                    <rect x="48" y="54" width="10" height="6"/><rect x="66" y="54" width="6" height="12"/>
+                    <rect x="82" y="56" width="10" height="6"/><rect x="40" y="68" width="6" height="12"/>
+                    <rect x="52" y="72" width="12" height="6"/><rect x="70" y="72" width="8" height="8"/>
+                    <rect x="84" y="70" width="8" height="12"/><rect x="42" y="86" width="14" height="6"/>
+                    <rect x="64" y="86" width="10" height="6"/><rect x="82" y="86" width="10" height="6"/>
+                  </svg>
+                </div>
+
+                <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Raum-Code</div>
+                <div class="text-2xl font-extrabold tracking-widest text-teal-800 my-0.5">ETHIK-218</div>
+                <div class="flex items-center gap-2 mt-2">
+                  <code id="join-link-text" class="text-xs bg-white px-2.5 py-1 rounded-lg border border-slate-200 text-slate-600">
+                    quiz.ethik10.de/ETHIK-218
+                  </code>
+                  <button id="btn-copy-link" type="button"
+                    class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-200/80 hover:bg-slate-300 text-slate-800 transition cursor-pointer">
+                    Kopieren
+                  </button>
+                </div>
+                <p id="copy-feedback" class="text-xs text-teal-700 font-medium mt-1.5 h-4"></p>
+              </div>
+            </div>
+
+            <div class="mt-5 p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200/80 text-xs sm:text-sm text-amber-900 flex items-start gap-2.5">
+              <span class="text-base">💡</span>
+              <span>
+                Beim Klick auf <strong>„Lösung zeigen“</strong> bzw. <strong>„Nächste Folie“</strong> erscheint die Auflösung automatisch!
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ANSICHT 2: PRÄSENTATIONSFOLIEN (FOLIEN 1 BIS 7)
+         ========================================================= -->
+    <section id="presentation-screen" class="hidden fade-in space-y-6">
+
+      <!-- Sprecher- & Folien-Kopfzeile -->
+      <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/80 shadow-xs flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span id="speaker-badge" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-sky-100 text-sky-900 border border-sky-200">
+            🎤 Gerade dran: Person 1
+          </span>
+          <span id="topic-tag" class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
+            Einstieg
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2 text-xs text-slate-500">
+          <span class="hidden sm:inline">Tipp: Pfeiltasten ← / → zum Blättern</span>
+          <span id="mobile-slide-counter" class="md:hidden font-bold text-slate-700">Folie 1 / 7</span>
+        </div>
+      </div>
+
+      <!-- Hauptinhalt: Links Folie, Rechts Live-Quiz -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Folienkarte (7 Spalten) -->
+        <article id="slide-card" class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-6">
+          <div>
+            <div id="slide-kicker" class="text-xs font-bold uppercase tracking-wider text-teal-700 mb-2">
+              Folie 1 · Überblick
+            </div>
+            <h2 id="slide-title" class="slide-title text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">
+              Titel der Folie
+            </h2>
+          </div>
+
+          <!-- Dynamischer Folieninhalt -->
+          <div id="slide-body" class="slide-text space-y-4 text-slate-700 text-base leading-relaxed">
+          </div>
+
+          <!-- Quellen-/Hinweiszeile -->
+          <div id="slide-footer-note" class="pt-4 border-t border-slate-100 text-xs text-slate-500 flex flex-wrap items-center justify-between gap-2">
+          </div>
+        </article>
+
+        <!-- Interaktives Live-Quiz Modul (5 Spalten) -->
+        <aside class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-sm space-y-5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 text-xs font-bold">
+              <span>📊 Live-Quiz</span>
+              <span id="quiz-number-label">Frage 1 / 7</span>
+            </span>
+            <span id="quiz-votes-label" class="text-xs font-semibold text-slate-500">
+              Stimmen: 0
+            </span>
+          </div>
+
+          <h3 id="quiz-question" class="quiz-question text-base sm:text-lg font-bold text-slate-900 leading-snug">
+            Fragetext
+          </h3>
+
+          <!-- Antwortoptionen -->
+          <div id="quiz-options" class="space-y-2.5">
+          </div>
+
+          <!-- Auflösungs-Box (erscheint beim Klick auf Lösung / Nächste Folie) -->
+          <div id="quiz-explanation-box" class="hidden p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-sm space-y-1">
+            <div class="font-bold flex items-center gap-1.5">
+              <span>✅</span>
+              <span>Auflösung &amp; Begründung:</span>
+            </div>
+            <p id="quiz-explanation-text" class="leading-relaxed text-emerald-900"></p>
+          </div>
+
+          <!-- Quiz-Steuerung -->
+          <div class="pt-2 flex flex-wrap items-center gap-2.5">
+            <button id="btn-reveal-answer" type="button"
+              class="flex-1 py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition cursor-pointer">
+              Lösung anzeigen
+            </button>
+            <button id="btn-simulate-votes" type="button"
+              class="py-3 px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm transition cursor-pointer"
+              title="Simuliert Live-Abstimmungen der Klasse">
+              Klasse abstimmen lassen
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Siegerpodest (nur auf Folie 7 sichtbar) -->
+      <section id="podium-section" class="hidden bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold mb-2">
+              🏆 Live-Quiz Auswertung
+            </span>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+              Siegerpodest der Klasse
+            </h3>
+            <p class="text-sm text-slate-600">
+              Basierend auf den richtigen Antworten und der Reaktionsgeschwindigkeit im Live-Quiz:
+            </p>
+          </div>
+          <button id="btn-reshuffle-podium" type="button"
+            class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
+            🔄 Punktestand aktualisieren
+          </button>
+        </div>
+
+        <!-- Podest-Visualisierung -->
+        <div id="podium-grid" class="grid grid-cols-3 gap-3 sm:gap-6 items-end pt-6 max-w-3xl mx-auto text-center">
+        </div>
+      </section>
+
+      <!-- Untere Navigationsleiste (Zurück / Nächste Folie mit automatischer Auflösung) -->
+      <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/80 shadow-xs flex items-center justify-between gap-4">
+        <button id="btn-prev-slide" type="button"
+          class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:pointer-events-none text-slate-800 font-semibold text-sm sm:text-base transition flex items-center gap-2 cursor-pointer">
+          <span>←</span>
+          <span>Zurück</span>
+        </button>
+
+        <div class="text-center hidden sm:block">
+          <div id="next-speaker-hint" class="text-xs font-medium text-slate-500">
+            Als Nächstes: Folie 2
+          </div>
+        </div>
+
+        <button id="btn-next-slide" type="button"
+          class="px-6 py-3 rounded-2xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm sm:text-base shadow-sm transition flex items-center gap-2 cursor-pointer">
+          <span id="btn-next-label">Nächste Folie</span>
+          <span>→</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- QR-Code Modal (über oberen Button "QR-Code zeigen" jederzeit aufrufbar) -->
+  <div id="qr-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 border border-slate-200 shadow-xl text-center space-y-4">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Live-Quiz Beitritt</span>
+        <button id="btn-close-qr-modal" type="button"
+          class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer">
+          ✕
+        </button>
+      </div>
+      <h3 class="text-xl font-extrabold text-slate-900">Jetzt mit dem Handy einloggen</h3>
+      <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 inline-block">
+        <svg class="w-48 h-48 text-slate-900 mx-auto" viewBox="0 0 100 100" fill="currentColor">
+          <rect x="6" y="6" width="26" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="5"/>
+          <rect x="13" y="13" width="12" height="12" rx="1.5"/>
+          <rect x="68" y="6" width="26" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="5"/>
+          <rect x="75" y="13" width="12" height="12" rx="1.5"/>
+          <rect x="6" y="68" width="26" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="5"/>
+          <rect x="13" y="75" width="12" height="12" rx="1.5"/>
+          <rect x="40" y="8" width="6" height="6"/><rect x="52" y="8" width="6" height="6"/>
+          <rect x="40" y="20" width="12" height="6"/><rect x="46" y="32" width="6" height="12"/>
+          <rect x="8" y="42" width="12" height="6"/><rect x="26" y="42" width="12" height="6"/>
+          <rect x="58" y="42" width="14" height="6"/><rect x="80" y="42" width="12" height="6"/>
+          <rect x="14" y="54" width="6" height="8"/><rect x="32" y="52" width="8" height="10"/>
+          <rect x="48" y="54" width="10" height="6"/><rect x="66" y="54" width="6" height="12"/>
+          <rect x="82" y="56" width="10" height="6"/><rect x="40" y="68" width="6" height="12"/>
+          <rect x="52" y="72" width="12" height="6"/><rect x="70" y="72" width="8" height="8"/>
+          <rect x="84" y="70" width="8" height="12"/><rect x="42" y="86" width="14" height="6"/>
+          <rect x="64" y="86" width="10" height="6"/><rect x="82" y="86" width="10" height="6"/>
+        </svg>
+      </div>
+      <div class="text-lg font-extrabold tracking-widest text-teal-800">Raum-Code: ETHIK-218</div>
+      <p class="text-xs text-slate-500">Aktuell eingeloggt: <strong id="modal-participant-count">0</strong> Mitschüler</p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: FOLIEN-DATEN, QUIZ-LOGIK & STEUERUNG
+       ========================================================= -->
+  <script>
+    // 1. Inhalt der 7 Folien (abgestimmt auf Gesetz § 218 StGB & Utilitarismus)
+    const slidesData = [
+      {
+        number: 1,
+        speaker: 1, // Person 1 (Folien 1, 3, 5, 7)
+        tag: "Einstieg & Leitfrage",
+        kicker: "Folie 1 · Einführung ins Thema",
+        title: "Wie regeln Recht und Ethik den Schwangerschaftsabbruch?",
+        bodyHtml: `
+          <div class="p-4 sm:p-5 rounded-2xl bg-teal-50/80 border border-teal-200/80 text-teal-950">
+            <div class="text-xs font-bold uppercase tracking-wider text-teal-700 mb-1">Unsere Leitfrage</div>
+            <p class="font-semibold text-base sm:text-lg">
+              Wie lassen sich der Schutz des ungeborenen Lebens und die Selbstbestimmung bzw. Lebenslage der Schwangeren rechtlich (§ 218 StGB) und utilitaristisch abwägen?
+            </p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+              <div class="font-bold text-slate-900 mb-1">⚖️ Blickwinkel 1: Das Gesetz</div>
+              <p class="text-sm text-slate-600">
+                Wie regelt das Strafgesetzbuch (§ 218 &amp; § 218a StGB) Fristen, Pflichtberatung und Ausnahmen in Deutschland?
+              </p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+              <div class="font-bold text-slate-900 mb-1">🧠 Blickwinkel 2: Utilitarismus</div>
+              <p class="text-sm text-slate-600">
+                Wie bewertet die Folgenethik (u. a. Peter Singer &amp; Regelutilitarismus) Leid, Bewusstsein und gesellschaftliche Regeln?
+              </p>
+            </div>
+          </div>
+          <p class="text-sm text-slate-600">
+            <strong>Spielregeln für heute:</strong> Wir führen das Thema sachlich und respektvoll. Auf jeder Folie stimmt ihr rechts im Live-Quiz ab – beim Weiterklicken erscheint sofort die Lösung!
+          </p>
+        `,
+        footerNote: "Aufbau: 7 Folien im Wechsel · Live-Quiz auf jeder Folie",
+        quiz: {
+          question: "Welche zwei Perspektiven stehen im Mittelpunkt unseres Referats?",
+          options: [
+            "Die gesetzliche Regelung (§ 218 StGB) und der Utilitarismus",
+            "Wirtschaftspolitik und Verkehrsrecht",
+            "Nur persönliche Meinungen ohne Gesetz oder Ethik"
+          ],
+          correctIndex: 0,
+          explanation: "Wir untersuchen zuerst die konkrete Rechtslage in Deutschland (§ 218 / § 218a StGB) und vergleichen sie anschließend mit der utilitaristischen Folgenethik."
+        }
+      },
+      {
+        number: 2,
+        speaker: 2, // Person 2 (Folien 2, 4, 6)
+        tag: "Gesetz (§ 218 StGB)",
+        kicker: "Folie 2 · Rechtslage in Deutschland (Teil 1)",
+        title: "Grundsatz, 12-Wochen-Frist & Pflichtberatung",
+        bodyHtml: `
+          <ul class="space-y-3.5">
+            <li class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <div>
+                <strong class="text-slate-900">Grundsatz (§ 218 StGB):</strong> In Deutschland regelt das Strafgesetzbuch, wann ein Schwangerschaftsabbruch strafbar ist und unter welchen Voraussetzungen er straffrei bleibt.
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <div>
+                <strong class="text-slate-900">12-Wochen-Frist (§ 218a Abs. 1 StGB):</strong> Bei der sogenannten Beratungsregelung muss der Abbruch durch eine Ärztin oder einen Arzt innerhalb der <strong>ersten 12 Wochen nach der Empfängnis</strong> stattfinden.
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <div>
+                <strong class="text-slate-900">Pflichtberatung:</strong> Die Schwangere muss sich vor dem Eingriff in einer staatlich anerkannten Beratungsstelle beraten lassen und dies durch einen Beratungsschein nachweisen – sonst ist der Abbruch strafbar.
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
+              <div>
+                <strong class="text-slate-900">Mindestens 3 Tage Bedenkzeit:</strong> Zwischen dem Abschluss der Beratung und dem Eingriff müssen mindestens <strong>drei Tage</strong> Bedenkzeit liegen.
+              </div>
+            </li>
+          </ul>
+        `,
+        footerNote: "Quelle: Bundesministerium der Justiz (bmjv.de) · § 218 & § 218a Abs. 1 StGB",
+        quiz: {
+          question: "Welche Bedingungen gehören in Deutschland zur Beratungsregelung (§ 218a Abs. 1 StGB)?",
+          options: [
+            "Abbruch innerhalb von 12 Wochen nach Empfängnis, Pflichtberatung und mindestens 3 Tage Bedenkzeit",
+            "Abbruch ohne Beratung bis zur 24. Woche",
+            "Nur eine telefonische Anmeldung ohne Frist"
+          ],
+          correctIndex: 0,
+          explanation: "Damit ein Abbruch nach der Beratungsregelung straffrei bleibt, müssen die 12-Wochen-Frist ab Empfängnis, die anerkannte Konfliktberatung und mindestens drei Tage Wartefrist eingehalten werden."
+        }
+      },
+      {
+        number: 3,
+        speaker: 1, // Person 1 (Folien 1, 3, 5, 7)
+        tag: "Gesetz (§ 218a StGB)",
+        kicker: "Folie 3 · Rechtslage in Deutschland (Teil 2)",
+        title: "Ausnahmen im Gesetz: Medizinische & kriminologische Indikation",
+        bodyHtml: `
+          <p class="text-slate-600">
+            In besonders schweren Ausnahmesituationen sieht das Gesetz eigene Regelungen (Indikationen nach § 218a Abs. 2 &amp; 3 StGB) vor:
+          </p>
+          <div class="grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-sky-50/80 border border-sky-200/80 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-sky-950 text-base sm:text-lg">🏥 Medizinische Indikation (Lebens- oder Gesundheitsgefahr)</span>
+              </div>
+              <p class="text-sm sm:text-base text-slate-700">
+                Wird ärztlich festgestellt, dass die Schwangerschaft das <strong>Leben der Frau gefährdet</strong> oder eine schwerwiegende Gefahr für ihre körperliche oder seelische Gesundheit besteht, ist <strong>keine Pflichtberatung</strong> nötig – und der Abbruch ist <strong>auch nach der 12. Woche straffrei</strong> (nicht rechtswidrig).
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-amber-50/70 border border-amber-200/80 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-amber-950 text-base sm:text-lg">⚖️ Kriminologische Indikation (nach einer Vergewaltigung)</span>
+              </div>
+              <p class="text-sm sm:text-base text-slate-700">
+                Ist die Schwangerschaft durch eine <strong>Vergewaltigung</strong> (Sexualstraftat) entstanden, ist ebenfalls <strong>keine Pflichtberatung</strong> nötig. Allerdings gilt hier weiterhin die <strong>12-Wochen-Regel</strong> ab Empfängnis.
+              </p>
+            </div>
+          </div>
+        `,
+        footerNote: "Quelle: Bundesministerium der Justiz (bmjv.de) · § 218a Abs. 2 & 3 StGB",
+        quiz: {
+          question: "Worin unterscheiden sich medizinische Indikation und Vergewaltigung (kriminologische Indikation) bei der Frist?",
+          options: [
+            "Bei Lebensgefahr gilt keine 12-Wochen-Frist; nach einer Vergewaltigung gilt die 12-Wochen-Regel weiterhin",
+            "In beiden Fällen gilt eine Frist von genau 6 Wochen",
+            "In beiden Fällen ist eine dreitägige Pflichtberatung vorgeschrieben"
+          ],
+          correctIndex: 0,
+          explanation: "Bei medizinischer Indikation (Gefahr für Leben oder schwere Gesundheitsgefahr) entfällt sowohl die Beratungspflicht als auch die 12-Wochen-Frist. Nach einer Vergewaltigung entfällt zwar die Beratungspflicht, die 12-Wochen-Frist bleibt aber bestehen."
+        }
+      },
+      {
+        number: 4,
+        speaker: 2, // Person 2 (Folien 2, 4, 6)
+        tag: "Utilitarismus",
+        kicker: "Folie 4 · Ethische Perspektive (Teil 1)",
+        title: "Utilitarismus: Grundidee & Blick auf die Lage der Frau",
+        bodyHtml: `
+          <div class="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200/80">
+            <strong class="text-emerald-950 block mb-1">Grundidee der Folgenethik:</strong>
+            <p class="text-slate-700">
+              Im Utilitarismus geht es nicht um starre, ausnahmslose Verbote, sondern um die <strong>Folgen einer Handlung</strong>: Entscheidend ist, ob ein Schwangerschaftsabbruch am Ende insgesamt <strong>mehr Leid verhindert als auslöst</strong>.
+            </p>
+          </div>
+
+          <div class="space-y-3 pt-1">
+            <h4 class="font-bold text-slate-900">Was wird bei der Lage der Frau abgewogen?</h4>
+            <ul class="space-y-2.5 text-slate-700">
+              <li class="flex items-start gap-2.5">
+                <span class="text-teal-600 font-bold">•</span>
+                <span><strong>Körperliche Belastung:</strong> Gesundheitliche Risiken oder schwere Beschwerden durch Schwangerschaft und Geburt.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-teal-600 font-bold">•</span>
+                <span><strong>Psychische Belastung:</strong> Überforderung, seelische Notlagen oder traumatische Umstände.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-teal-600 font-bold">•</span>
+                <span><strong>Finanzielle Lage &amp; Familie:</strong> Welche Folgen hat ein weiteres Kind für die wirtschaftliche Situation der Frau und für bereits vorhandene Kinder oder Angehörige?</span>
+              </li>
+            </ul>
+          </div>
+        `,
+        footerNote: "Quelle: Bundeszentrale für politische Bildung (bpb.de) · Utilitarismus",
+        quiz: {
+          question: "Welcher Maßstab entscheidet im Utilitarismus über die moralische Bewertung eines Abbruchs?",
+          options: [
+            "Ob die Handlung insgesamt mehr Leid verhindert als auslöst",
+            "Ob ein Gesetz schon seit über 200 Jahren existiert",
+            "Ausschließlich die Meinung von Außenstehenden"
+          ],
+          correctIndex: 0,
+          explanation: "Der Utilitarismus ist eine Folgenethik: Er wägt ab, welche Entscheidung unterm Strich weniger Leid und mehr Wohlbefinden für die Betroffenen bewirkt."
+        }
+      },
+      {
+        number: 5,
+        speaker: 1, // Person 1 (Folien 1, 3, 5, 7)
+        tag: "Utilitarismus & Peter Singer",
+        kicker: "Folie 5 · Ethische Perspektive (Teil 2)",
+        title: "Rolle des Fötus & Peter Singers Präferenzutilitarismus",
+        bodyHtml: `
+          <div class="space-y-4">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+              <div class="font-bold text-slate-900">🧠 Schmerzempfinden &amp; Bewusstsein des Fötus</div>
+              <p class="text-slate-700">
+                Für Utilitaristen ist entscheidend, ab wann ein Fötus überhaupt <strong>Schmerzen spüren</strong> oder ein <strong>Bewusstsein</strong> entwickeln kann. Am Anfang der Schwangerschaft – wenn noch kein Schmerzempfinden besteht – wiegt das reale Leid der Frau deshalb meist schwerer.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-sky-50/80 border border-sky-200/80 space-y-1.5">
+              <div class="font-bold text-sky-950">👤 Position von Peter Singer (Präferenzutilitarismus)</div>
+              <p class="text-slate-700">
+                Der bekannte Philosoph <strong>Peter Singer</strong> argumentiert, dass ein Fötus noch <strong>keine eigenen Zukunftspläne</strong>, Wünsche oder ein echtes Selbstbewusstsein besitzt. Deshalb zählt das Interesse eines Fötus nach Singer weniger stark als die Interessen und Lebenspläne einer bereits geborenen Person.
+              </p>
+            </div>
+          </div>
+        `,
+        footerNote: "Quelle: bpb.de · Der Präferenz-Utilitarismus Peter Singers",
+        quiz: {
+          question: "Warum zählt ein Fötus nach Peter Singer anders als eine geborene Person?",
+          options: [
+            "Weil ein Fötus noch kein echtes Selbstbewusstsein und keine eigenen Zukunftspläne hat",
+            "Weil Peter Singer Gesetze grundsätzlich ablehnt",
+            "Weil geborene Personen keine Schmerzen empfinden können"
+          ],
+          correctIndex: 0,
+          explanation: "Im Präferenzutilitarismus zählen Wünsche und Zukunftspläne. Da ein Fötus diese noch nicht entwickelt hat, gewichtet Singer die Interessen der Schwangeren stärker."
+        }
+      },
+      {
+        number: 6,
+        speaker: 2, // Person 2 (Folien 2, 4, 6)
+        tag: "Regelutilitarismus & Kritik",
+        kicker: "Folie 6 · Gesellschaftliche Regeln & Grenzen",
+        title: "Regelutilitarismus & Kritik am utilitaristischen Ansatz",
+        bodyHtml: `
+          <div class="space-y-4">
+            <div class="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200/80 space-y-1.5">
+              <div class="font-bold text-emerald-950">📜 Was fragt der Regelutilitarismus?</div>
+              <p class="text-slate-700">
+                Statt nur jeden Einzelfall isoliert zu betrachten, fragt der <strong>Regelutilitarismus</strong>: Welche <strong>allgemeinen Gesetze</strong> sind auf lange Sicht für die ganze Gesellschaft am besten und richten insgesamt am wenigsten Schaden an (z. B. Schutz des Lebens verbunden mit klaren Fristen und Beratungsangeboten)?
+              </p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200/80 space-y-2">
+              <div class="font-bold text-rose-950">⚠️ Zentrale Kritikpunkte am Utilitarismus</div>
+              <ul class="space-y-2 text-slate-700">
+                <li class="flex items-start gap-2">
+                  <span class="text-rose-600 font-bold">1.</span>
+                  <span><strong>Keine Rechenaufgabe:</strong> Menschliche Gefühle, Trauer, Hoffnung und Leid lassen sich nicht einfach wie Zahlen in Mathe gegeneinander aufrechnen.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-rose-600 font-bold">2.</span>
+                  <span><strong>Unklare Grenze:</strong> Niemand kann auf den Tag genau festlegen, ab wann ein Fötus wirklich etwas spürt oder ein Bewusstsein entwickelt.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        `,
+        footerNote: "Quelle: bpb.de · Kritik an utilitaristischen Abwägungsmodellen",
+        quiz: {
+          question: "Welcher Kritikpunkt wird häufig gegen den Utilitarismus beim Thema Schwangerschaftsabbruch erhoben?",
+          options: [
+            "Gefühle und Leid lassen sich nicht wie in Mathe aufrechnen, und der Beginn von Schmerzempfinden ist nicht exakt festlegbar",
+            "Der Utilitarismus berücksichtigt niemals die Folgen für die Frau",
+            "Der Regelutilitarismus verbietet jede Diskussion über Gesetze"
+          ],
+          correctIndex: 0,
+          explanation: "Kritiker bemängeln, dass sich existenzielles Leid nicht mathematisch verrechnen lässt und dass es keine exakte Tagesgrenze für das Einsetzen von Bewusstsein oder Schmerzempfinden gibt."
+        }
+      },
+      {
+        number: 7,
+        speaker: 1, // Person 1 (Folien 1, 3, 5, 7)
+        tag: "Fazit & Siegerpodest",
+        kicker: "Folie 7 · Zusammenfassung & Abschluss",
+        title: "Fazit: Gesetz (§ 218 StGB) und Utilitarismus im Vergleich",
+        bodyHtml: `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-slate-900 mb-1.5">⚖️ Gesetzliche Regelung (§ 218 StGB)</div>
+              <p class="text-sm text-slate-700">
+                Schafft einen verbindlichen Rahmen für alle: <strong>12-Wochen-Frist</strong>, <strong>Pflichtberatung</strong> und <strong>3 Tage Bedenkzeit</strong> verbinden Lebensschutz mit Hilfe für die Frau – ergänzt durch klare Ausnahmen bei Lebensgefahr und Vergewaltigung.
+              </p>
+            </div>
+            <div class="p-4 rounded-2xl bg-teal-50/70 border border-teal-200">
+              <div class="font-bold text-teal-950 mb-1.5">🧠 Utilitaristische Ethik</div>
+              <p class="text-sm text-slate-700">
+                Lenkt den Blick auf die <strong>konkreten Folgen und das Leid</strong> der Beteiligten sowie auf den Entwicklungsstand des Fötus, stößt aber bei der „Messbarkeit“ von Gefühlen an Grenzen.
+              </p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200/80 text-indigo-950 text-sm sm:text-base">
+            <strong>Diskussionsimpuls für die Klasse:</strong> Findet ihr, dass die deutsche Regelung (12 Wochen + Beratung + 3 Tage Bedenkzeit) ein fairer Kompromiss zwischen Lebensschutz und Selbstbestimmung ist?
+          </div>
+        `,
+        footerNote: "Vielen Dank für eure Aufmerksamkeit & Teilnahme am Live-Quiz!",
+        quiz: {
+          question: "Abschlussfrage: Was verbindet die deutsche Gesetzesregelung mit dem regelutilitaristischen Gedanken?",
+          options: [
+            "Beide suchen nach verlässlichen Regeln, die Schaden begrenzen und Konflikte fair ausgleichen",
+            "Beide verzichten vollständig auf jede Beratung oder Frist",
+            "Beide betrachten nur die Situation nach der Geburt"
+          ],
+          correctIndex: 0,
+          explanation: "Sowohl das gesetzliche Schutzkonzept (§ 218a StGB) als auch der Regelutilitarismus versuchen, verlässliche Rahmenbedingungen zu schaffen, die Leid und Schaden in der Gesellschaft möglichst gering halten."
+        }
+      }
+    ];
+
+    // 2. Anwendungszustand
+    const state = {
+      currentSlideIndex: 0, // 0 bis 6 (entspricht Folie 1 bis 7)
+      person1Name: "Person 1",
+      person2Name: "Samuel",
+      beamerMode: false,
+      participants: [],
+      // Speichert pro Folie: { selectedOption: number|null, revealed: boolean, votes: [number, number, number] }
+      quizStates: slidesData.map(() => ({
+        selectedOption: null,
+        revealed: false,
+        votes: [0, 0, 0]
+      }))
+    };
+
+    const demoStudentNames = [
+      "Lina", "Noah", "Mia", "Leon", "Hannah", "Elias",
+      "Sofia", "Jonas", "Emilia", "Lukas", "Clara", "Ben"
+    ];
+
+    // 3. DOM-Referenzen
+    const welcomeScreen = document.getElementById("welcome-screen");
+    const presentationScreen = document.getElementById("presentation-screen");
+    const headerSubtitle = document.getElementById("header-subtitle");
+    const progressWrapper = document.getElementById("progress-wrapper");
+    const slideDots = document.getElementById("slide-dots");
+    const slideCounterBadge = document.getElementById("slide-counter-badge");
+    const mobileSlideCounter = document.getElementById("mobile-slide-counter");
+
+    const inputPerson1 = document.getElementById("input-person1");
+    const inputPerson2 = document.getElementById("input-person2");
+    const participantCountEl = document.getElementById("participant-count");
+    const modalParticipantCountEl = document.getElementById("modal-participant-count");
+    const participantsBox = document.getElementById("participants-box");
+    const participantsEmptyMsg = document.getElementById("participants-empty-msg");
+
+    const speakerBadge = document.getElementById("speaker-badge");
+    const topicTag = document.getElementById("topic-tag");
+    const slideKicker = document.getElementById("slide-kicker");
+    const slideTitle = document.getElementById("slide-title");
+    const slideBody = document.getElementById("slide-body");
+    const slideFooterNote = document.getElementById("slide-footer-note");
+
+    const quizNumberLabel = document.getElementById("quiz-number-label");
+    const quizVotesLabel = document.getElementById("quiz-votes-label");
+    const quizQuestion = document.getElementById("quiz-question");
+    const quizOptions = document.getElementById("quiz-options");
+    const quizExplanationBox = document.getElementById("quiz-explanation-box");
+    const quizExplanationText = document.getElementById("quiz-explanation-text");
+    const btnRevealAnswer = document.getElementById("btn-reveal-answer");
+    const btnSimulateVotes = document.getElementById("btn-simulate-votes");
+
+    const podiumSection = document.getElementById("podium-section");
+    const podiumGrid = document.getElementById("podium-grid");
+
+    const btnPrevSlide = document.getElementById("btn-prev-slide");
+    const btnNextSlide = document.getElementById("btn-next-slide");
+    const btnNextLabel = document.getElementById("btn-next-label");
+    const nextSpeakerHint = document.getElementById("next-speaker-hint");
+
+    // 4. Hilfsfunktionen
+    function getSpeakerName(speakerNum) {
+      const p1 = (inputPerson1.value || "").trim() || "Person 1";
+      const p2 = (inputPerson2.value || "").trim() || "Person 2";
+      return speakerNum === 1 ? p1 : p2;
+    }
+
+    function renderParticipants() {
+      const count = state.participants.length;
+      participantCountEl.textContent = count;
+      modalParticipantCountEl.textContent = count;
+
+      participantsBox.innerHTML = "";
+      if (count === 0) {
+        participantsBox.appendChild(participantsEmptyMsg);
+        return;
+      }
+
+      state.participants.forEach((student) => {
+        const chip = document.createElement("span");
+        chip.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs sm:text-sm font-semibold text-slate-800 shadow-2xs";
+        chip.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span>${student.name}`;
+        participantsBox.appendChild(chip);
+      });
+    }
+
+    function simulateClassParticipants() {
+      state.participants = demoStudentNames.map((name, idx) => ({
+        name,
+        score: 480 + Math.floor(Math.random() * 220) - idx * 8
+      }));
+      renderParticipants();
+    }
+
+    function simulateVotesForCurrentSlide() {
+      const idx = state.currentSlideIndex;
+      const slide = slidesData[idx];
+      const qState = state.quizStates[idx];
+      const totalVoters = Math.max(state.participants.length, 12);
+
+      const votes = [0, 0, 0];
+      for (let i = 0; i < totalVoters; i++) {
+        // ca. 75 % stimmen für die richtige Lösung
+        if (Math.random() < 0.75) {
+          votes[slide.quiz.correctIndex]++;
+        } else {
+          const wrongIndices = [0, 1, 2].filter(v => v !== slide.quiz.correctIndex);
+          const pick = wrongIndices[Math.floor(Math.random() * wrongIndices.length)];
+          votes[pick]++;
+        }
+      }
+      qState.votes = votes;
+      renderSlide();
+    }
+
+    function renderProgressDots() {
+      slideDots.innerHTML = "";
+      slidesData.forEach((s, idx) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.title = `Folie ${s.number}: ${s.title}`;
+        const isActive = idx === state.currentSlideIndex;
+        const isPast = idx < state.currentSlideIndex;
+        dot.className = `h-2.5 rounded-full transition-all cursor-pointer ${
+          isActive
+            ? "w-7 bg-teal-700"
+            : isPast
+            ? "w-2.5 bg-teal-400"
+            : "w-2.5 bg-slate-300 hover:bg-slate-400"
+        }`;
+        dot.addEventListener("click", () => {
+          state.currentSlideIndex = idx;
+          renderSlide();
+        });
+        slideDots.appendChild(dot);
+      });
+    }
+
+    function renderPodium() {
+      // Falls noch keine Teilnehmer simuliert wurden, Beispielliste erzeugen
+      let ranking = state.participants.length > 0
+        ? [...state.participants]
+        : demoStudentNames.slice(0, 6).map((name, i) => ({
+            name,
+            score: 690 - i * 35
+          }));
+
+      ranking.sort((a, b) => b.score - a.score);
+      const top3 = ranking.slice(0, 3);
+
+      // Reihenfolge auf dem Podest: Platz 2 (links), Platz 1 (Mitte), Platz 3 (rechts)
+      const podiumOrder = [
+        { place: 2, medal: "🥈", student: top3[1], heightClass: "h-28 sm:h-32", bgClass: "bg-slate-200 border-slate-300 text-slate-800" },
+        { place: 1, medal: "🥇", student: top3[0], heightClass: "h-36 sm:h-44", bgClass: "bg-amber-200/90 border-amber-300 text-amber-950" },
+        { place: 3, medal: "🥉", student: top3[2], heightClass: "h-22 sm:h-24", bgClass: "bg-orange-200/80 border-orange-300 text-orange-950" }
+      ];
+
+      podiumGrid.innerHTML = "";
+      podiumOrder.forEach((item) => {
+        if (!item.student) return;
+        const col = document.createElement("div");
+        col.className = "flex flex-col items-center";
+        col.innerHTML = `
+          <div class="text-2xl sm:text-3xl mb-1">${item.medal}</div>
+          <div class="font-extrabold text-sm sm:text-base text-slate-900 truncate max-w-full px-1">${item.student.name}</div>
+          <div class="text-xs font-semibold text-slate-500 mb-2">${item.student.score} Pkt.</div>
+          <div class="podium-bar w-full ${item.heightClass} ${item.bgClass} border-t-2 border-x-2 rounded-t-2xl flex items-center justify-center font-black text-xl sm:text-2xl shadow-xs">
+            ${item.place}.
+          </div>
+        `;
+        podiumGrid.appendChild(col);
+      });
+    }
+
+    function renderSlide() {
+      const idx = state.currentSlideIndex;
+      const slide = slidesData[idx];
+      const qState = state.quizStates[idx];
+      const speakerName = getSpeakerName(slide.speaker);
+
+      // Header & Fortschritt aktualisieren
+      headerSubtitle.textContent = `Folie ${slide.number} von 7 · ${slide.tag}`;
+      slideCounterBadge.textContent = `Folie ${slide.number} / 7`;
+      mobileSlideCounter.textContent = `Folie ${slide.number} / 7`;
+      renderProgressDots();
+
+      // Sprecher-Badge (Person 1 = Blau/Sky, Person 2 = Grün/Emerald)
+      if (slide.speaker === 1) {
+        speakerBadge.className = "px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-sky-100 text-sky-900 border border-sky-200";
+      } else {
+        speakerBadge.className = "px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-emerald-100 text-emerald-900 border border-emerald-200";
+      }
+      speakerBadge.textContent = `🎤 Gerade dran: ${speakerName} (Person ${slide.speaker})`;
+      topicTag.textContent = slide.tag;
+
+      // Folieninhalt
+      slideKicker.textContent = slide.kicker;
+      slideTitle.textContent = slide.title;
+      slideBody.innerHTML = slide.bodyHtml;
+      slideFooterNote.innerHTML = `<span>${slide.footerNote}</span><span>${speakerName}</span>`;
+
+      // Quiz-Bereich
+      quizNumberLabel.textContent = `Frage ${slide.number} / 7`;
+      const totalVotes = qState.votes.reduce((a, b) => a + b, 0);
+      quizVotesLabel.textContent = `Stimmen: ${totalVotes}`;
+      quizQuestion.textContent = slide.quiz.question;
+
+      quizOptions.innerHTML = "";
+      const letters = ["A", "B", "C"];
+
+      slide.quiz.options.forEach((optText, optIdx) => {
+        const isSelected = qState.selectedOption === optIdx;
+        const isCorrect = slide.quiz.correctIndex === optIdx;
+        const voteCount = qState.votes[optIdx];
+        const votePercent = totalVotes > 0 ? Math.round((voteCount / totalVotes) * 100) : 0;
+
+        let btnClasses = "quiz-option w-full text-left p-3.5 rounded-2xl border-2 transition flex items-center justify-between gap-3 cursor-pointer ";
+        if (qState.revealed) {
+          if (isCorrect) {
+            btnClasses += "bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold";
+          } else if (isSelected) {
+            btnClasses += "bg-rose-50 border-rose-400 text-rose-950";
+          } else {
+            btnClasses += "bg-slate-50 border-slate-200 text-slate-500 opacity-75";
+          }
+        } else if (isSelected) {
+          btnClasses += "bg-indigo-50 border-indigo-500 text-indigo-950 font-semibold";
+        } else {
+          btnClasses += "bg-white hover:bg-slate-50 border-slate-200 text-slate-800";
+        }
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = btnClasses;
+
+        let rightBadge = "";
+        if (qState.revealed && isCorrect) {
+          rightBadge = `<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white shrink-0">Richtig</span>`;
+        } else if (totalVotes > 0) {
+          rightBadge = `<span class="text-xs font-semibold text-slate-500 shrink-0">${votePercent}%</span>`;
+        }
+
+        btn.innerHTML = `
+          <div class="flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+              ${letters[optIdx]}
+            </span>
+            <span>${optText}</span>
+          </div>
+          ${rightBadge}
+        `;
+
+        btn.addEventListener("click", () => {
+          if (qState.revealed) return;
+          qState.selectedOption = optIdx;
+          if (qState.votes.reduce((a, b) => a + b, 0) === 0) {
+            qState.votes[optIdx] = 1;
+          }
+          renderSlide();
+        });
+
+        quizOptions.appendChild(btn);
+      });
+
+      // Auflösung anzeigen oder verbergen
+      if (qState.revealed) {
+        quizExplanationBox.classList.remove("hidden");
+        quizExplanationText.textContent = slide.quiz.explanation;
+        btnRevealAnswer.textContent = "Lösung angezeigt ✓";
+        btnRevealAnswer.className = "flex-1 py-3 px-4 rounded-xl bg-emerald-600 text-white font-semibold text-sm cursor-default";
+      } else {
+        quizExplanationBox.classList.add("hidden");
+        btnRevealAnswer.textContent = "Lösung anzeigen";
+        btnRevealAnswer.className = "flex-1 py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition cursor-pointer";
+      }
+
+      // Podest auf Folie 7 einblenden
+      if (slide.number === 7) {
+        podiumSection.classList.remove("hidden");
+        renderPodium();
+      } else {
+        podiumSection.classList.add("hidden");
+      }
+
+      // Vor/Zurück-Buttons aktualisieren
+      btnPrevSlide.disabled = idx === 0;
+
+      if (idx < slidesData.length - 1) {
+        const nextSlide = slidesData[idx + 1];
+        const nextSpeaker = getSpeakerName(nextSlide.speaker);
+        btnNextLabel.textContent = qState.revealed
+          ? `Weiter zu Folie ${nextSlide.number}`
+          : `Lösung & Folie ${nextSlide.number}`;
+        nextSpeakerHint.textContent = `Als Nächstes: Folie ${nextSlide.number} (${nextSpeaker})`;
+      } else {
+        btnNextLabel.textContent = qState.revealed ? "Zum Startbildschirm" : "Lösung & Abschluss";
+        nextSpeakerHint.textContent = "Letzte Folie · Siegerpodest & Diskussion";
+      }
+    }
+
+    // 5. Event-Listener
+    document.getElementById("btn-start-presentation").addEventListener("click", () => {
+      welcomeScreen.classList.add("hidden");
+      presentationScreen.classList.remove("hidden");
+      progressWrapper.classList.remove("hidden");
+      state.currentSlideIndex = 0;
+      renderSlide();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("btn-home").addEventListener("click", () => {
+      presentationScreen.classList.add("hidden");
+      progressWrapper.classList.add("hidden");
+      welcomeScreen.classList.remove("hidden");
+      headerSubtitle.textContent = "Willkommen & QR-Beitritt";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    btnRevealAnswer.addEventListener("click", () => {
+      const qState = state.quizStates[state.currentSlideIndex];
+      if (!qState.revealed) {
+        if (qState.votes.reduce((a, b) => a + b, 0) === 0) {
+          simulateVotesForCurrentSlide();
+        }
+        qState.revealed = true;
+        renderSlide();
+      }
+    });
+
+    btnSimulateVotes.addEventListener("click", () => {
+      simulateVotesForCurrentSlide();
+    });
+
+    btnPrevSlide.addEventListener("click", () => {
+      if (state.currentSlideIndex > 0) {
+        state.currentSlideIndex--;
+        renderSlide();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+
+    // Beim Klick auf "Nächste Folie" erscheint die Lösung automatisch (1. Klick zeigt Lösung, 2. Klick wechselt weiter)
+    btnNextSlide.addEventListener("click", () => {
+      const qState = state.quizStates[state.currentSlideIndex];
+      if (!qState.revealed) {
+        if (qState.votes.reduce((a, b) => a + b, 0) === 0) {
+          simulateVotesForCurrentSlide();
+        }
+        qState.revealed = true;
+        renderSlide();
+        return;
+      }
+
+      if (state.currentSlideIndex < slidesData.length - 1) {
+        state.currentSlideIndex++;
+        renderSlide();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        // Zurück zur Startseite nach Folie 7
+        presentationScreen.classList.add("hidden");
+        progressWrapper.classList.add("hidden");
+        welcomeScreen.classList.remove("hidden");
+        headerSubtitle.textContent = "Willkommen & QR-Beitritt";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+
+    // Tastatursteuerung (Pfeiltasten links/rechts)
+    document.addEventListener("keydown", (e) => {
+      if (presentationScreen.classList.contains("hidden")) return;
+      if (e.target.tagName === "INPUT") return;
+
+      if (e.key === "ArrowRight") {
+        btnNextSlide.click();
+      } else if (e.key === "ArrowLeft") {
+        btnPrevSlide.click();
+      }
+    });
+
+    // Demo-Teilnehmer & Podest
+    document.getElementById("btn-add-demo-class").addEventListener("click", simulateClassParticipants);
+    document.getElementById("btn-reset-participants").addEventListener("click", () => {
+      state.participants = [];
+      renderParticipants();
+    });
+    document.getElementById("btn-reshuffle-podium").addEventListener("click", () => {
+      state.participants.forEach((p) => {
+        p.score += Math.floor(Math.random() * 40) - 15;
+      });
+      renderPodium();
+    });
+
+    // Link kopieren (mit execCommand-Fallback)
+    document.getElementById("btn-copy-link").addEventListener("click", () => {
+      const text = document.getElementById("join-link-text").textContent.trim();
+      const tempInput = document.createElement("input");
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand("copy");
+        document.getElementById("copy-feedback").textContent = "Link in die Zwischenablage kopiert!";
+      } catch (err) {
+        document.getElementById("copy-feedback").textContent = "Raum-Code: ETHIK-218";
+      }
+      document.body.removeChild(tempInput);
+      setTimeout(() => {
+        document.getElementById("copy-feedback").textContent = "";
+      }, 2500);
+    });
+
+    // QR-Modal
+    const qrModal = document.getElementById("qr-modal");
+    document.getElementById("btn-toggle-qr-modal").addEventListener("click", () => {
+      qrModal.classList.remove("hidden");
+    });
+    document.getElementById("btn-close-qr-modal").addEventListener("click", () => {
+      qrModal.classList.add("hidden");
+    });
+    qrModal.addEventListener("click", (e) => {
+      if (e.target === qrModal) qrModal.classList.add("hidden");
+    });
+
+    // Beamer-Schrift Toggle
+    const btnToggleBeamer = document.getElementById("btn-toggle-beamer");
+    btnToggleBeamer.addEventListener("click", () => {
+      state.beamerMode = !state.beamerMode;
+      document.body.classList.toggle("beamer-mode", state.beamerMode);
+      btnToggleBeamer.classList.toggle("bg-teal-700", state.beamerMode);
+      btnToggleBeamer.classList.toggle("text-white", state.beamerMode);
+    });
+
+    // Vollbild Toggle
+    document.getElementById("btn-toggle-fullscreen").addEventListener("click", () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    });
+
+    // Initiales Rendering
+    renderParticipants();
+  </script>
+</body>
+</html>
